@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria de Mídia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles-dark.css') }}">
+    <link rel="stylesheet" href="/static/css/styles-extension.css">
+</head>
+<body>
+    {% extends 'base.html' %}
+
+    {% block content %}
+    <div class="container">
+        <div class="gallery">
+            <h1>Galeria de Mídia</h1>
+            <!-- Conteúdo da galeria -->
+        </div>
+        <form id="uploadForm" class="form-padding-right" action="{{ url_for('gallery.gallery') }}" method="POST" enctype="multipart/form-data" style="padding-right: 15px;">
+            <div class="form-group" style="display: flex; flex-direction: column; gap: 10px;">
+                <label for="media_files" class="media-label">Selecione até 5 arquivos de mídia (imagens ou vídeos):</label>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+                    <input type="file" id="media_files" name="media_files" multiple accept=".mp4,.jpeg,.jpg,.png,.gif" style="margin-right: 10px;">
+                </div>
+                <p style="font-size: 12px; color: gray;">Você pode selecionar até 5 arquivos por vez.</p>
+            </div>
+            <input type="hidden" name="mode" id="uploadModeHidden" value="inibicao">
+            <button type="submit">Fazer Upload</button>
+        </form>
+
+        <!-- Formulário para filtro de mídia -->
+        <form method="get" id="mediaFilterForm" style="display:inline;">
+          <div style="display: flex; align-items: baseline; gap: 10px;">
+            <label class="media-mode-label" for="customModeSelect" style="margin: 0; padding: 0; line-height: 1.5;">Modo de mídia:</label>
+            <div class="select" id="customModeSelect"
+              data-default="Inibição"
+              data-one="Self"
+              data-two="Antena"
+              style="margin: 0;">
+              <div class="selected"
+                data-default="Inibição"
+                data-one="Self"
+                data-two="Antena"
+                style="padding: 5px 12px; font-size: 1em; line-height: 1.5;">
+                <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 512 512" class="arrow">
+                  <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"></path>
+                </svg>
+              </div>
+              <div class="options">
+                <div title="inibicao">
+                  <input id="inibicao" name="mode" type="radio" value="inibicao" {% if selected_mode == 'inibicao' %}checked{% endif %} />
+                  <label class="option" for="inibicao" data-txt="Inibição"></label>
+                </div>
+                <div title="self">
+                  <input id="self" name="mode" type="radio" value="self" {% if selected_mode == 'self' %}checked{% endif %} />
+                  <label class="option" for="self" data-txt="Self"></label>
+                </div>
+                <div title="antena">
+                  <input id="antena" name="mode" type="radio" value="antena" {% if selected_mode == 'antena' %}checked{% endif %} />
+                  <label class="option" for="antena" data-txt="Antena"></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        {% for mode, label in [('inibicao', 'Inibição'), ('self', 'Self'), ('antena', 'Antena')] %}
+            {% if mode == selected_mode %}
+                <h2>{{ label }}</h2>
+                <div class="media-gallery">
+                    {% if gallery_data[mode] %}
+                        {% for media in gallery_data[mode] %}
+                            <div class="media-item">
+                                {% if media.filename.endswith('.mp4') %}
+                                    <video controls>
+                                        <source src="{{ url_for('static', filename='uploads/' + media.filename) }}" type="video/mp4">
+                                        Seu navegador não suporta vídeos.
+                                    </video>
+                                {% else %}
+                                    <img src="{{ url_for('static', filename='uploads/' + media.filename) }}" alt="{{ media.filename }}">
+                                {% endif %}
+                                <p title="{{ media.filename }}" class="media-filename" data-filename="{{ media.filename }}" data-mode="{{ media.mode }}">
+                                    <span class="media-name" ondblclick="enableEdit(this)">
+                                        {{ media.tag if media.tag else media.filename }}
+                                    </span>
+                                    <img src="{{ url_for('static', filename='images/pencil.png') }}"
+                                         alt="Editar nome"
+                                         class="edit-pencil"
+                                         style="width:16px; height:16px; cursor:pointer; vertical-align:middle; margin-left:5px;"
+                                         onclick="enableEdit(this.previousElementSibling)">
+                                    <img src="{{ url_for('static', filename='images/x.png') }}"
+                                         alt="Remover mídia"
+                                         class="remove-media"
+                                         style="width:16px; height:16px; cursor:pointer; vertical-align:middle; margin-left:5px;"
+                                         onclick="removeMedia(this)">
+                                </p>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p>Nenhuma mídia cadastrada neste modo.</p>
+                    {% endif %}
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <!-- Popup -->
+    <div id="popup" class="popup" style="display: none;">
+        <span id="popupMessage"></span>
+        <button onclick="closePopup()">Fechar</button>
+    </div>
+
+    <!-- Modal para editar tag -->
+    <div id="tagModal" style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100vw; height:100vh; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+        <div style="background:#fff; padding:20px; border-radius:10px; min-width:300px;">
+            <h3>Editar Tag da Mídia</h3>
+            <input type="text" id="tagInput" style="width:100%; margin-bottom:10px;">
+            <input type="hidden" id="tagFilename">
+            <button onclick="saveTag()">Salvar</button>
+            <button onclick="closeTagModal()">Cancelar</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/gallery.js') }}"></script>
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Sempre que um radio do dropdown customizado mudar, atualize o campo hidden do upload
+  document.querySelectorAll('.options input[type="radio"][name="mode"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+      const uploadModeHidden = document.getElementById('uploadModeHidden');
+      if (uploadModeHidden) {
+        uploadModeHidden.value = this.value;
+      }
+    });
+    // Atualiza o valor inicial ao carregar a página
+    if (radio.checked) {
+      const uploadModeHidden = document.getElementById('uploadModeHidden');
+      if (uploadModeHidden) {
+        uploadModeHidden.value = radio.value;
+      }
+    }
+  });
+});
+
+document.getElementById('uploadForm').addEventListener('submit', function(e) {
+    const files = document.getElementById('media_files').files;
+    if (files.length > 5) {
+        alert('Selecione no máximo 5 arquivos por vez.');
+        e.preventDefault();
+    }
+});
+window.removeMedia = function(imgElement) {
+    const p = imgElement.closest('.media-filename');
+    const filename = p.getAttribute('data-filename');
+    const mode = p.getAttribute('data-mode');
+    if (confirm('Tem certeza que deseja remover esta mídia?')) {
+        fetch('/gallery/remove_media', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ filename, mode })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                // Remove o item da galeria
+                p.closest('.media-item').remove();
+            } else {
+                alert('Erro ao remover mídia.');
+            }
+        });
+    }
+};
+</script>
+</body>
+{% endblock %}
+</html>

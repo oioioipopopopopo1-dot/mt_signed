@@ -1,0 +1,98 @@
+<!-- filepath: c:\Users\Fernando\Desktop\projeto_totensv2\flask-campaign-app\app\templates\register.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="register-container">
+    <h2 class="cadastro-titulo">Cadastro de Usuário</h2>
+    <form action="/register" method="POST" class="register-form">
+        <div class="form-group">
+            <label for="username" class="label-usuario">Usuário</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <div class="form-group">
+            <label for="password" class="label-senha">Senha</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <div class="form-group">
+            <label for="store_id" class="label-loja">ID da Loja</label>
+            <input type="number" id="store_id" name="store_id" required>
+        </div>
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <button type="submit">Cadastrar</button>
+            <div class="form-group" style="margin: 0;">
+                
+                <div class="select" id="tipoDropdown"
+                  data-default="Usuário"
+                  data-one="Admin">
+                  <div class="selected"
+                       data-default="Usuário"
+                       data-one="Admin"
+                       style="margin-top: 25px;">
+                    Usuário
+                    <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 512 512" class="arrow">
+                      <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"></path>
+                    </svg>
+                  </div>
+                  <div class="options">
+                    <div title="usuario">
+                      <input id="usuario" name="tipo_radio" type="radio" value="0" checked>
+                      <label class="option" for="usuario" data-txt="Usuário"></label>
+                    </div>
+                    <div title="admin">
+                      <input id="admin" name="tipo_radio" type="radio" value="1">
+                      <label class="option" for="admin" data-txt="Admin"></label>
+                    </div>
+                  </div>
+                </div>
+                <input type="hidden" name="tipo" id="tipoHidden" value="{{ tipo_selecionado or '0' }}">
+            </div>
+        </div>
+    </form>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes" style="display:none;">
+          {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+        <script>
+          // Mostra um alerta se houver mensagem de sucesso
+          {% for category, message in messages %}
+            {% if category == 'success' %}
+              alert("{{ message }}");
+            {% endif %}
+          {% endfor %}
+        </script>
+      {% endif %}
+    {% endwith %}
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  function updateTipoSelectedText() {
+    const radios = document.querySelectorAll('.options input[type="radio"][name="tipo_radio"]');
+    const selectedDiv = document.querySelector('#tipoDropdown .selected');
+    if (!selectedDiv) return;
+    let text = selectedDiv.getAttribute('data-default');
+    radios.forEach(radio => {
+      if (radio.checked) {
+        if (radio.id === 'admin') text = selectedDiv.getAttribute('data-one');
+        if (radio.id === 'usuario') text = selectedDiv.getAttribute('data-default');
+      }
+    });
+    // Remove texto antigo (mas mantém o SVG)
+    selectedDiv.childNodes.forEach(node => {
+      if (node.nodeType === Node.TEXT_NODE) node.remove();
+    });
+    selectedDiv.insertAdjacentText('afterbegin', text + ' ');
+  }
+
+  // Atualiza ao carregar
+  updateTipoSelectedText();
+
+  // Atualiza ao trocar
+  document.querySelectorAll('.options input[type="radio"][name="tipo_radio"]').forEach(radio => {
+    radio.addEventListener('change', updateTipoSelectedText);
+  });
+});
+</script>
+{% endblock %}

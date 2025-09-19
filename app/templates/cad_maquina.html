@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Máquina</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles-dark.css') }}">
+    <link rel="stylesheet" href="/static/css/styles-extension.css">
+</head>
+<body>
+    {% extends 'base.html' %}
+
+    {% block content %}
+ 
+    <div class="container">
+        <h1 class="color3">Cadastro de Máquina</h1>
+        <form id="machineForm">
+            <!-- Nova caixa de entrada para o nome da máquina -->
+            <input 
+                type="text" 
+                placeholder="Nome para máquina" 
+                name="machine_name" 
+                class="input" 
+                required 
+                title="Digite um nome para a máquina (ex: Servidor Principal)">
+            
+            <!-- Caixa de entrada para o IP da máquina -->
+            <input 
+                type="text" 
+                placeholder="IP da máquina" 
+                name="machine_id" 
+                class="input" 
+                required 
+                pattern="^((25[0-5]|2[0-4][0-9]|[0-1]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[0-1]?[0-9][0-9]?)$" 
+                title="Digite um endereço IP válido (ex: 192.168.0.101)">
+            <button type="submit">Cadastrar Máquina</button>
+        </form>
+    </div> <!-- Fim do .container -->
+
+    <div style="background: #8B8B8B; color: #fff; padding: 16px; border-radius: 8px; margin-bottom: 24px; min-height: 250px; max-height: 550px; overflow-y: auto; position: absolute; top: 350px; left: 10px; right: 15px; z-index: 3000;">
+        <h3>Tokens</h3>
+        <!-- Exemplo para exibir todos os tokens -->
+        <ul style="list-style: none; padding: 0; margin: 0;">
+            {% for machine in machines %}
+                <li style="margin-bottom: 8px;">
+                    {{ machine.name }} - {{ machine.token }}
+                    <select name="store_id_for_{{ machine.token }}" onchange="updateMachineStore('{{ machine.token }}', this.value)">
+                        {% for user in users %}
+                            {% if user.store_id is not none %}
+                                <option value="{{ user.store_id }}" {% if user.store_id == machine.store_id %}selected{% endif %}>
+                                    {{ user.username }} (ID: {{ user.store_id }})
+                                </option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Popup -->
+    <div id="popup" class="popup" style="display: none;">
+        <span id="popupMessage"></span>
+        <button onclick="closePopup()">Fechar</button>
+    </div>
+    
+
+    <script>
+        const form = document.getElementById('machineForm');
+        const popup = document.getElementById('popup');
+        const popupMessage = document.getElementById('popupMessage');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault(); // Impede o envio padrão do formulário
+
+            const machineName = form.machine_name.value; // Captura o nome da máquina
+            const machineIp = form.machine_id.value; // Captura o IP da máquina
+
+            fetch('/associations/save_machine', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ machine_name: machineName, machine_ip: machineIp }),
+            })
+                .then(response => response.json().then(data => ({
+                    ok: response.ok,
+                    data
+                })))
+                .then(result => {
+                    popupMessage.textContent = result.data.message;
+                    popup.style.display = 'block'; // Exibe o popup
+                    if (result.ok) {
+                        form.reset(); // Limpa o formulário se os dados foram salvos com sucesso
+                    }
+                })
+                .catch(error => {
+                    console.error('Erro ao salvar a máquina:', error);
+                });
+        });
+
+        function closePopup() {
+            popup.style.display = 'none'; // Fecha o popup
+        }
+
+        function updateMachineStore(machineToken, newStoreId) {
+            fetch('/associations/update_machine_store', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ machine_token: machineToken, store_id: newStoreId })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Opcional: feedback visual
+                    // alert('Loja da máquina atualizada!');
+                } else {
+                    alert('Erro ao atualizar loja da máquina!');
+                }
+            })
+            .catch(error => {
+                alert('Erro ao atualizar loja da máquina: ' + error);
+            });
+        }
+    </script>
+    {% endblock %}
+</body>
+</html>
+
+
+

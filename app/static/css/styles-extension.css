@@ -1,0 +1,706 @@
+/* Estilo do botão de menu hambúrguer */
+.hamburger-icon {
+    background-color: #000000;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #ffffff;
+    display: block !important; /* Força a exibição do botão */
+}
+
+/* Estilo do menu suspenso para dispositivos móveis */
+.mobile-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background-color: #1e1e1e;
+    position: absolute;
+    top: 60px;
+    right: 10px;
+    width: 200px;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    z-index: 9999; /* Garante que o menu fique sempre à frente */
+}
+
+.mobile-menu li {
+    border-bottom: 1px solid #333;
+}
+
+.mobile-menu li:last-child {
+    border-bottom: none;
+}
+
+.mobile-menu a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+    transition: background-color 0.3s ease;
+}
+
+.mobile-menu a:hover {
+    background-color: #333;
+}
+
+/* Esconde o menu por padrão */
+.hidden {
+    display: none;
+}
+
+/* Exibe o botão de menu hambúrguer em telas pequenas */
+@media (max-width: 768px) {
+    .hamburger-icon {
+        display: block;
+    }
+
+    .desktop-menu {
+        display: none; /* Esconde o menu padrão em telas pequenas */
+    }
+}
+
+#hoverPreview {
+    position: absolute;
+    display: none;
+    z-index: 9999; /* Garante que o contêiner fique acima de todos os outros elementos */
+    pointer-events: none; /* Garante que o contêiner não interfira nos eventos do mouse */
+}
+
+#hoverPreview img {
+    max-width: 200px;
+    max-height: 200px;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.removeAd {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background-color: #24A8AD;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.removeAd:hover {
+    background-color: #24A8AD;
+}
+/* Estilo específico para o modal de "Editar Campanha" */
+.edit-campaign-modal {
+    display: none;
+    position: fixed;
+    z-index: 1100; /* Garante que fique acima de outros elementos */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(50, 50, 50, 0.9); /* Fundo mais escuro */
+}
+
+.edit-campaign-modal .modal-content {
+    background-color: #2c2c2c; /* Fundo mais escuro para diferenciar */
+    margin: 10% auto; /* Ajusta a posição do modal */
+    padding: 30px; /* Aumenta o espaçamento interno */
+    border: 2px solid #24A8AD; /* Borda verde para destacar */
+    width: 60%; /* Largura maior */
+    height: 60%;
+    border-radius: 15px; /* Bordas mais arredondadas */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5); /* Sombra mais pronunciada */
+    overflow: auto;
+}
+
+.edit-campaign-modal .modal-content h2 {
+    margin-top: 0;
+    color: #24A8AD; /* Cor verde para o título */
+    text-align: center; /* Centraliza o título */
+}
+
+.edit-campaign-modal .close {
+    color: #ffffff; /* Cor branca para o botão de fechar */
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.edit-campaign-modal .close:hover,
+.edit-campaign-modal .close:focus {
+    color: #24A8AD; /* Cor vermelha ao passar o mouse */
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.edit-campaign-modal button {
+    background-color: #24A8AD; /* Botões com cor verde */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.edit-campaign-modal button:hover {
+    background-color: #24A8AD; /* Cor mais escura ao passar o mouse */
+}
+
+
+/* Estilo específico para o modal de "Adicionar Máquinas à Campanha" */
+.add-machines-modal {
+    display: none; /* Oculto por padrão */
+    position: fixed;
+    z-index: 1100; /* Garante que fique acima de outros elementos */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Permite rolagem se o conteúdo for maior que o modal */
+    background-color: rgba(0, 0, 0, 0.8); /* Fundo escuro com transparência */
+}
+
+.add-machines-modal .modal-content {
+    background-color: #2c2c2c; /* Fundo escuro para o modal */
+    margin: 10% auto; /* Centraliza o modal na tela */
+    padding: 20px; /* Espaçamento interno */
+    border: 2px solid #24A8AD; /* Borda */
+    width: 60%; /* Largura do modal */
+    max-height: 600px; /* Altura máxima do modal */
+    border-radius: 10px; /* Bordas arredondadas */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5); /* Sombra para destaque */
+    display: flex; /* Define o layout como flexbox */
+    flex-direction: column; /* Empilha os filhos verticalmente */
+    overflow: hidden; /* Esconde o conteúdo que ultrapassa o limite */
+}
+
+.add-machines-modal .modal-content #addMachinesForm {
+    flex-grow: 1; /* Faz o formulário ocupar o espaço disponível */
+    overflow: hidden; /* Esconde o conteúdo que ultrapassa o limite */
+    display: flex;
+    flex-direction: column; /* Empilha os filhos verticalmente */
+}
+
+.add-machines-modal .modal-content #machinesList {
+    flex-grow: 1; /* Faz a lista ocupar o espaço restante no formulário */
+    max-height: 400px; /* Altura máxima da lista de máquinas */
+    overflow-y: auto; /* Adiciona rolagem vertical se necessário */
+    overflow-x: hidden; /* Esconde a rolagem horizontal */
+    background-color: #1e1e1e; /* Fundo escuro para a lista */
+    padding: 10px;
+    border: 1px solid #24A8AD; /* Borda */
+    border-radius: 5px;
+}
+#machinesList {
+    width: 970px;
+    max-width: 100%;
+    margin-bottom: 20px;
+}
+
+.add-machines-modal .modal-content #machinesList div {
+    margin-bottom: 10px; /* Espaçamento entre os itens da lista */
+}
+
+.add-machines-modal .modal-content label {
+    color: #ffffff; /* Cor do texto dos rótulos */
+}
+
+/* Botão de salvar */
+.add-machines-modal .modal-content button {
+    background-color: #24A8AD; /* Botão verde */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.add-machines-modal .modal-content button:hover {
+    background-color: #24A8AD; /* Cor mais escura ao passar o mouse */
+}
+
+/* Botão de fechar */
+.add-machines-modal .modal-content .close {
+    color: #ffffff; /* Cor branca para o botão de fechar */
+    position: absolute; /* Posiciona o botão de forma absoluta */
+    top: 10px; /* Define a distância do topo */
+    right: 10px; /* Define a distância da borda direita */
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-machines-modal .modal-content .close:hover {
+    color: #24A8AD; /* Cor ao passar o mouse */
+}
+
+/* Estilo para checkboxes desabilitados */
+input[type="checkbox"]:disabled + label {
+    color: #373a66; /* Aplica a cor ao texto do label associado */
+    cursor: not-allowed; /* Indica que o item está desabilitado */
+}
+
+input[type="checkbox"]:disabled {
+    accent-color: #373a66; /* Aplica a cor ao checkbox desabilitado */
+    cursor: not-allowed; /* Indica que o checkbox está desabilitado */
+}
+.header-logo {
+    width: 100px;   /* ou o tamanho desejado */
+    height: auto; 
+    position: relative; /* Permite ajustar a posição em relação ao fluxo normal */
+    top: 3px; /* Move o elemento 5px para baixo */
+    left: -10px; /* Move o elemento 10px para a esquerda */
+    transform-origin: left; /* Define o ponto de origem da transformação à esquerda */
+    top: 10px;
+ 
+}
+/* Estilo geral para botões */
+/* From Uiverse.io by aasisodiya */
+button {
+    background-color: #000000; /* Fundo preto */
+    border: none;
+    padding: 0.5rem 1rem; /* Espaçamento interno ajustável */
+    font-size: 1rem;
+    width: auto; /* Ajusta a largura automaticamente com base no texto */
+    height: auto; /* Ajusta a altura automaticamente com base no texto */
+    border-radius: 0.5rem;
+    color: rgb(255, 255, 255); /* Texto branco */
+    box-shadow: 0 0.2rem #2c2c2c; /* Sombra preta */
+    cursor: pointer;
+    transition: all 0.3s ease; /* Transição suave para hover e clique */
+    white-space: nowrap; /* Impede que o texto quebre em várias linhas */
+}
+
+button:active {
+    color: white; /* Texto branco ao clicar */
+    box-shadow: 0 0.2rem #2c2c2c; /* Reduz a sombra ao clicar */
+    transform: translateY(0.2rem); /* Move o botão para baixo */
+}
+
+button:hover:not(:disabled) {
+    background: rgb(155, 155, 155); /* Fundo azul ao passar o mouse */
+    color: white; /* Texto branco ao passar o mouse */
+    text-shadow: 0 0.1rem #bcb4b4; /* Sombra no texto */
+}
+
+button:disabled {
+    cursor: auto; /* Remove o cursor de ponteiro */
+    color: grey; /* Texto cinza para botões desabilitados */
+    background-color: #1e1e1e; /* Fundo escuro para botões desabilitados */
+}
+/* Estilo para o footer */
+
+
+
+.media-edit-input {
+    border: 2px solid #24A8AD;
+    border-radius: 5px;
+    padding: 2px 6px;
+    background: #222;
+    color: #24A8AD;
+}
+
+
+@media (max-width: 600px) {
+    .footer-content {
+        flex-direction: column;
+        gap: 10px;
+        padding: 0 8px;
+    }
+    .footer-social {
+        margin-left: 0;
+    }
+}
+
+body {
+    overflow-y: auto;
+    padding-bottom: 60px; /* altura do footer */
+    overflow-x: hidden;
+}
+
+/* Estilo do container de login */
+.login-container {
+    max-width: 1800px; /* Aumentado em 100% (900px para 1800px) */
+    margin: 0 auto; /* Centraliza horizontalmente */
+    position: absolute; /* Permite centralizar verticalmente */
+    top: 50%; /* Centraliza verticalmente */
+    left: 50%; /* Centraliza horizontalmente */
+    transform: translate(-50%, -50%); /* Ajusta a posição para o centro exato */
+    padding: 60px; /* Aumenta o espaçamento interno */
+    background-color: #1e1e1e; /* Fundo escuro */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* Estilo para os campos de login - inspirado no Uiverse.io por VijinV */
+.inputbox {
+  position: relative;
+  width: 100%; /* Ajustado para ocupar toda a largura do formulário */
+  margin-bottom: 35px; /* Aumentado em 20% (20px para 24px) */
+}
+
+/* Switch de tema - independente do tema global */
+.switch {
+  font-size: 17px;
+  position: relative;
+  display: inline-block;
+  width: 4em;
+  height: 2.2em;
+  border-radius: 30px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  vertical-align: middle;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #2a2a2a;
+  transition: 0.4s;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 1.2em;
+  width: 1.2em;
+  border-radius: 20px;
+  left: 0.5em;
+  bottom: 0.5em;
+  transition: 0.4s cubic-bezier(0.81, -0.04, 0.38, 1.5);
+  box-shadow: inset 8px -4px 0px 0px #fff;
+  background: #fff;
+}
+
+.switch input:checked + .slider {
+  background-color: #00a6ff;
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(1.8em);
+  box-shadow: inset 15px -4px 0px 15px #ffcf48;
+  background: #ffcf48;
+}
+
+.star {
+  background-color: #fff;
+  border-radius: 50%;
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  transition: all 0.4s;
+}
+
+.star_1 { left: 2.5em; top: 0.5em; }
+.star_2 { left: 2.2em; top: 1.2em; }
+.star_3 { left: 3em; top: 0.9em; }
+
+.switch input:checked ~ .slider .star {
+  opacity: 0;
+}
+
+.cloud {
+  width: 3.5em;
+  position: absolute;
+  bottom: -1.4em;
+  left: -1.1em;
+  opacity: 0;
+  transition: all 0.4s;
+}
+
+.switch input:checked ~ .slider .cloud {
+  opacity: 1;
+}
+form, .register-form {
+    
+    flex-direction: column;
+    align-items: flex-start; /* Alinha todos os filhos à esquerda */
+    margin-left: 15px;
+    margin-right: 15px;
+}
+.register-form input[type="text"],
+.register-form input[type="password"] {
+    width: 90%;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+.form-reduzido {
+  max-width: 2500px;            /* define uma largura máxima */
+  width: 90%;                  /* ocupa até 90% da largura da janela */
+  margin: 20px auto;           /* centraliza com 20px de margem acima/abaixo */
+  padding: 15px;               /* espaçamento interno para conforto visual */
+  border: 1px solid #ccc;      /* borda discretamente visível */
+  box-sizing: border-box;      /* garante que padding e border não ultrapassem a largura */
+}
+.camera-message {
+  display: flex;
+  flex-direction: column; /* label em cima do input */
+}
+.inputbox input {
+  position: relative;
+  width: 100%;
+  padding: 20px 10px 10px;
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+  border: none;
+  color: rgb(69, 243, 255); /* Texto na cor secundária */
+  font-size: 1em;
+  letter-spacing: 0.05em;
+  line-height: 1em; /* Aumenta a altura da linha para descer o texto */
+  transition: 0.5s;
+  z-index: 10;
+}
+
+.inputbox span {
+  position: absolute;
+  left: 0;
+  top: 2px; /* Define a posição vertical */
+  font-size: 0.5em;
+  color: #8f8f8f;
+  letter-spacing: 0.05em;
+  transition: 0.5s;
+  pointer-events: none;
+}
+
+.inputbox input:valid ~ span,
+.inputbox input:focus ~ span {
+  color: #24A8AD; /* Cor secundária ao focar ou preencher */
+  transform: translateX(-10px) translateY(-34px);
+  font-size: 0.75em;
+}
+
+.inputbox i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: rgb(69, 243, 255); /* Cor secundária */
+  border-radius: 4px;
+  transition: 0.5s;
+  pointer-events: none;
+  z-index: 9;
+}
+
+.inputbox input:valid ~ i,
+.inputbox input:focus ~ i {
+  height: 44px;
+}
+
+
+
+/* Estilo dos campos de entrada */
+.inputbox {
+    position: relative;
+    width: 90%; /* Ajustado para ocupar toda a largura do container */
+    margin-bottom: 25px; /* Aumentado em 20% (20px para 24px) */
+}
+
+.inputbox input {
+    position: relative;
+    width: 100%;
+    padding: 20px 10px 10px;
+    background: transparent;
+    outline: none;
+    box-shadow: none;
+    border: none;
+    color: rgb(0, 0, 0); /* Texto na cor secundária */
+    font-size: 1em;
+    letter-spacing: 0.05em;
+    transition: 0.5s;
+    z-index: 10;
+}
+
+.inputbox span {
+    position: absolute;
+    left: 0;
+    top: 3px; /* Define a posição vertical */
+    font-size: 0.8em;
+    color: #8f8f8f;
+    letter-spacing: 0.05em;
+    transition: 0.5s;
+    pointer-events: none;
+}
+
+.inputbox input:valid ~ span,
+.inputbox input:focus ~ span {
+    color: #24A8AD; /* Cor secundária ao focar ou preencher */
+    transform: translateX(-10px) translateY(-24px);
+    font-size: 0.75em;
+}
+
+.inputbox i {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: #24A8AD; /* Cor secundária */
+    border-radius: 4px;
+    transition: 0.5s;
+    pointer-events: none;
+    z-index: 9;
+}
+
+.inputbox input:valid ~ i,
+.inputbox input:focus ~ i {
+    height: 44px;
+}
+.login-form {
+  background: #000;
+  padding: 24px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 320px;
+  box-sizing: border-box;
+}
+/* Dropdown customizado para modo de mídia */
+.select {
+  width: fit-content;
+  cursor: pointer;
+  position: relative;
+  transition: 300ms;
+  color: white;
+  overflow: hidden;
+}
+.selected {
+  background-color: #000000;
+  padding: 5px;
+  margin-bottom: 3px;
+  border-radius: 5px;
+  position: relative;
+  z-index: 100000;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.arrow {
+  position: relative;
+  right: 0px;
+  height: 10px;
+  transform: rotate(-90deg);
+  width: 25px;
+  fill: white;
+  z-index: 100000;
+  transition: 300ms;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  border-radius: 5px;
+  padding: 5px;
+  background-color: #131314;
+  position: relative;
+  top: -100px;
+  opacity: 0;
+  transition: 300ms;
+}
+.select:hover > .options {
+  opacity: 1;
+  top: 0;
+}
+.select:hover > .selected .arrow {
+  transform: rotate(0deg);
+}
+.option {
+  border-radius: 5px;
+  padding: 5px;
+  transition: 300ms;
+  background-color: #131314;
+  width: 150px;
+  font-size: 15px;
+}
+.option:hover {
+  background-color: #333842;
+}
+.options input[type="radio"] {
+  display: none;
+}
+.options label {
+  display: inline-block;
+}
+.options label::before {
+  content: attr(data-txt);
+}
+.options input[type="radio"]:checked + label {
+  display: none;
+}
+
+
+#mediaFilterForm {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+#mediaFilterForm > label {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+#uploadForm {
+    margin-bottom: 1px; /* ou o valor desejado, ex: 2rem, 40px, etc */
+}
+.camera-message-input {
+    display: block;
+    width: 380px !important;
+    margin-top: 5px !important;      /* Espaço abaixo das opções de cor */
+    margin-bottom: 10px;   /* Espaço antes do próximo elemento */
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #24A8AD;
+    background-color: #ffffff;
+    color: #24A8AD;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+/* ...existing code... */
+.media-filename {
+    display: flex;
+    align-items: center;
+    max-width: 180px; /* ajuste conforme o layout */
+    gap: 0;
+}
+
+.media-name {
+    display: inline-block;
+    max-width: 160px; /* ajuste conforme o layout e espaço dos botões */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+.edit-pencil,
+.remove-media {
+    flex-shrink: 0;
+}
